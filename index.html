@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Organizational Information Systems: Perspectives, Cloud, and Enterprise Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f5f7; --surface-2:#eceef1; --ink:#1d1f24; --muted:#5b6470;
+  --line:#d9dce1; --maroon:#8c1d2c; --maroon-soft:#f6e9eb; --on-maroon:#ffffff;
+  --seg1:#8c1d2c; --seg2:#a8394a; --seg3:#5b6470; --seg4:#7b8591; --seg5:#b98a3e; --seg6:#9a6f2c;
+  --ok:#2f6b4f;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:1rem;height:56px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav .course{font-weight:700;color:var(--maroon);white-space:nowrap;font-size:.9rem}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap;padding:.25rem 0}
+.nav a.l:hover{color:var(--ink)}
+.nav .prog{margin-left:auto;white-space:nowrap;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.nav .prog .bar{width:72px;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.nav .prog .bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+
+/* hero */
+header.hero{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.kicker{color:var(--maroon);font-weight:600;font-size:.95rem;margin:0 0 .75rem}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch;letter-spacing:-.01em}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:1.25rem 0 2rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--bg);padding:1rem 1.1rem}
+.facts dt{font-size:.82rem;color:var(--muted);margin-bottom:.2rem}
+.facts dd{margin:0;font-weight:600}
+
+section{padding:3rem 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.6rem,3.2vw,2.1rem);margin-bottom:.6rem}
+section > .wrap > p.intro{color:var(--muted);max-width:62ch;margin:0 0 1.75rem}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.rule{border-left:3px solid var(--maroon);padding:.2rem 0 .2rem 1rem}
+.rule h3{font-family:"Public Sans",system-ui,sans-serif;font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.rule ul{margin:0;padding-left:1.1rem;color:var(--ink)}
+.rule li{margin:.2rem 0}
+.honesty{margin-top:2rem;background:var(--maroon-soft);border-radius:10px;padding:1.25rem 1.4rem}
+.honesty strong{color:var(--maroon)}
+code,.file{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:var(--surface);padding:.1em .4em;border-radius:4px;word-break:break-all}
+
+/* issues tabs */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+.panel{background:var(--surface);border-radius:12px;padding:1.6rem 1.6rem 1.4rem}
+.panel[hidden]{display:none}
+.panel h3{font-size:1.5rem;margin-bottom:.75rem}
+.panel .ctx{max-width:65ch}
+.panel .task{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);max-width:65ch}
+.args{display:grid;gap:.75rem;margin:1rem 0 0}
+.arg{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.arg b{color:var(--maroon)}
+
+/* points bar */
+.pts{margin:0 0 2rem}
+.pts .bar{display:flex;height:56px;border-radius:10px;overflow:hidden;gap:2px}
+.pts button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.95rem;transition:filter .2s,transform .2s}
+.pts button:hover,.pts button:focus-visible{filter:brightness(1.12)}
+.pts button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.pts .legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+/* components */
+.comp{border:1px solid var(--line);border-radius:12px;margin-bottom:.9rem;background:var(--bg);overflow:hidden}
+.comp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:1.1rem 1.25rem}
+.comp summary::-webkit-details-marker{display:none}
+.comp .n{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.2rem;color:#fff}
+.comp .t{font-weight:700;font-size:1.05rem}
+.comp .t small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+.comp .p{font-weight:700;white-space:nowrap}
+.comp .p::after{content:"";display:inline-block;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);margin-left:.9rem;transition:transform .2s}
+.comp[open] .p::after{transform:rotate(-135deg) translateY(-1px)}
+.comp .body{padding:0 1.25rem 1.4rem 4.45rem;max-width:calc(65ch + 4.45rem)}
+.comp .body ul{padding-left:1.1rem;margin:.4rem 0}
+.comp .body li{margin:.25rem 0}
+.comp .ex{background:var(--surface);border-radius:8px;padding:.85rem 1rem;margin:.9rem 0 0;font-size:.95rem}
+.comp .ex b{display:block;font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+.comp.flash{box-shadow:0 0 0 3px var(--maroon)}
+@media (max-width:600px){.comp .body{padding-left:1.25rem}}
+
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.9rem 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid var(--line)}
+th{background:var(--surface);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.vt{min-width:760px}
+
+/* rubric */
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-top:1.5rem}
+.band{border-radius:10px;padding:1rem 1.1rem;background:var(--surface)}
+.band .r{font-family:"Newsreader",Georgia,serif;font-size:1.5rem;font-weight:600}
+.band .g{font-size:.85rem;color:var(--muted);margin-bottom:.35rem}
+.band p{margin:0;font-size:.92rem}
+.band.top{background:var(--maroon-soft)}
+.band.top .r{color:var(--maroon)}
+
+/* mistakes */
+.mist{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.5rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+.mist div:last-child{border-bottom:0}
+.mist div:nth-child(odd){background:var(--surface)}
+.mist b{font-weight:600}
+.mist span{color:var(--muted)}
+@media (max-width:600px){.mist div{grid-template-columns:1fr;gap:.25rem}}
+
+/* checklist */
+.check{display:grid;gap:.5rem;max-width:720px}
+.check label{display:flex;gap:.85rem;align-items:flex-start;padding:.75rem 1rem;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s}
+.check input{appearance:none;flex:none;width:1.3rem;height:1.3rem;margin:.1rem 0 0;border:2px solid var(--muted);border-radius:5px;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--ok);border-color:var(--ok)}
+.check input:checked::after{content:"";width:.35rem;height:.65rem;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check label:has(input:checked){background:var(--surface);border-color:transparent}
+.check label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.check .sub{margin-left:2.15rem}
+.checkhead{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.checkhead .count{font-weight:700}
+.btn{font:inherit;font-weight:600;font-size:.9rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--muted)}
+.done-msg{color:var(--ok);font-weight:600}
+
+/* tips & resources */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.two h3{font-size:1.3rem;margin-bottom:.6rem}
+.two ul{padding-left:1.1rem;margin:0}
+.two li{margin:.35rem 0}
+.do{display:grid;gap:.6rem;margin-top:.5rem}
+.do div{font-size:.95rem;padding:.7rem .9rem;border-radius:8px;background:var(--surface)}
+.do s{color:var(--muted)}
+
+footer{padding:2.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media print{.nav,.btn{display:none}.comp .body{display:block}details>*{display:block}}
+
+.muted{color:var(--muted)}
+.video{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 2rem;max-width:760px;background:var(--surface)}
+.vhead,.vfoot{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem}
+.vlink{font-size:.88rem;font-weight:600;margin-right:auto;margin-left:0}
+.vfoot{gap:1rem;flex-wrap:wrap}
+.vt-title{font-weight:700}.vt-dur{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.vframe{aspect-ratio:400/285;background:#000}
+.vframe iframe{width:100%;height:100%;border:0;display:block}
+.btn.on{color:var(--ok);border-color:var(--ok)}
+.btn.primary{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:2rem}
+.role{border-radius:12px;padding:1.3rem 1.4rem;background:var(--surface);position:relative}
+.role.gm{background:var(--maroon-soft)}
+.role h3{font-size:1.4rem;margin:.4rem 0 .5rem}
+.role p{margin:.3rem 0}
+.tag{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.06em;padding:.15rem .55rem;border-radius:999px;background:var(--maroon);color:var(--on-maroon)}
+.role.fm .tag{background:var(--seg5);color:#fff}
+.activity{border:1px solid var(--line);border-radius:12px;padding:1.3rem 1.4rem}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.ahead h3{font-size:1.3rem}
+.score{font-weight:700;color:var(--maroon);white-space:nowrap}
+.fb{font-weight:600;color:var(--ok)}
+.sortlist,.matchlist{display:grid;gap:.5rem;margin-top:1rem}
+.srow,.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:center;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;transition:border-color .2s,background .2s}
+.srow .swhy{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+.srow .swhy:empty{display:none}
+.srow.ok,.mrow.ok{border-color:var(--ok)}
+.srow.no,.mrow.no{border-color:var(--maroon);background:var(--maroon-soft)}
+.sbtns{display:flex;gap:.35rem;flex-wrap:wrap}
+.sbtns button,.opts button{font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+.sbtns button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:var(--on-maroon)}
+@media (max-width:640px){.srow,.mrow{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin-bottom:1rem}
+.tilebtn{font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;text-align:left;padding:.9rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.tilebtn:hover{border-color:var(--muted)}
+.tilebtn[aria-selected="true"]{background:var(--maroon-soft);border-color:var(--maroon);color:var(--maroon)}
+.tilebtn .ic,.node .ic{font-size:1.4rem}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:center}
+@media (max-width:720px){.hub{grid-template-columns:1fr}}
+.ring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3.2rem;padding:.5rem}
+.node{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:1rem .6rem;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,background .2s;position:relative;z-index:1}
+.node b{font-size:1.05rem}.node small{color:var(--muted)}
+.node:hover{transform:translateY(-2px)}
+.node[aria-pressed="true"]{border-color:var(--maroon);background:var(--maroon-soft)}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem;z-index:2;border:2px dashed var(--muted)}
+.core small{font-size:.72rem;color:var(--muted);font-weight:600}
+.ring::before,.ring::after{content:"";position:absolute;background:var(--line);z-index:0}
+.ring::before{left:50%;top:10%;bottom:10%;width:2px}
+.ring::after{top:50%;left:10%;right:10%;height:2px}
+.detail{background:var(--surface);border-radius:12px;padding:1.4rem 1.5rem;min-height:220px}
+.detail h3{font-size:1.5rem;margin-bottom:.6rem}
+.detail dl{margin:0}.detail dt{font-size:.82rem;color:var(--muted);font-weight:600;margin-top:.6rem}.detail dd{margin:.1rem 0 0}
+.glue{border-left:3px solid var(--maroon);padding-left:1rem}
+.glue p{margin:.4rem 0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.stcol{display:grid;gap:.75rem;align-content:start}
+.sthead{font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon)}
+.stcard{background:var(--surface);border-radius:10px;padding:1rem 1.1rem}
+.stcard h4{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;margin:0 0 .3rem}
+.stcard p{margin:0}
+.q{border:0;padding:0;margin:1.2rem 0 0}
+.q legend{font-weight:600;display:flex;gap:.6rem;align-items:baseline;padding:0;margin-bottom:.6rem}
+.qn{font-family:"Newsreader",Georgia,serif;color:var(--maroon);font-size:1.15rem}
+.opts{display:flex;flex-wrap:wrap;gap:.45rem}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{background:var(--maroon-soft);border-color:var(--maroon);color:var(--maroon)}
+.opts button:disabled{cursor:default}
+.opts button:disabled:not(.ok):not(.no){opacity:.55}
+.qexp{margin:.5rem 0 0;font-size:.93rem}
+.qexp b{color:var(--maroon)}
+
+
+[hidden]{display:none!important}
+/* page 2 */
+.points3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.pt{border-top:3px solid var(--maroon);background:var(--surface);border-radius:0 0 10px 10px;padding:1rem 1.1rem}
+.pt b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.2rem;margin-bottom:.25rem}
+.pt span{color:var(--muted)}
+.persp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:820px){.persp{grid-template-columns:1fr}}
+.persp .video{margin:0}
+.ptext h3{font-size:1.5rem;margin-bottom:.5rem}
+.ptext p{margin:.4rem 0}
+.pyr{display:grid;gap:.4rem;justify-items:center;margin:1rem 0}
+.pyr button{font:inherit;font-weight:600;border:0;color:#fff;padding:.7rem .5rem;border-radius:6px;cursor:pointer;transition:filter .2s,outline .2s}
+.pyr button:hover{filter:brightness(1.1)}
+.pyr button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.pyr small{display:block;font-weight:400;font-size:.8rem;opacity:.9}
+.lvl{background:var(--surface);border-radius:10px;padding:1rem 1.1rem;font-size:.95rem}
+.lvl dt{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:.45rem}.lvl dt:first-child{margin-top:0}
+.lvl dd{margin:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+.pc div{border-radius:8px;padding:.75rem .9rem;font-size:.93rem}
+.pc .plus{background:#e8f2ec}.pc .minus{background:var(--maroon-soft)}
+.pc b{display:block;font-size:.8rem;margin-bottom:.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.chip{font-size:.85rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;background:var(--surface-2)}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.4rem;margin:1rem 0 .5rem;min-height:84px}
+.step{flex:1 1 150px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;font-size:.93rem;animation:pop .35s ease both}
+.step b{display:block;color:var(--maroon);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.15rem}
+.arrow{display:flex;align-items:center;color:var(--muted);font-size:1.2rem;animation:pop .35s ease both}
+.band2{flex:1 1 100%;border-radius:10px;padding:1rem;background:var(--maroon);color:#fff;font-weight:600;text-align:center;animation:pop .35s ease both}
+.lanes{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.lanes span{text-align:center;font-size:.85rem;padding:.4rem;border-radius:6px;background:var(--surface-2);animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.step,.arrow,.band2,.lanes span{animation:none}}
+.note{color:var(--muted);font-size:.93rem;margin:.3rem 0 0}
+/* embeds */
+.h5p{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:1.5rem}
+.h5p iframe{display:block;width:100%;height:660px;border:0}
+.h5p .vhead a{font-size:.85rem;font-weight:600}
+/* cloud */
+.cloud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:760px){.cloud{grid-template-columns:1fr}}
+.stack{display:grid;gap:3px}
+.stack div{display:flex;justify-content:space-between;padding:.45rem .8rem;border-radius:5px;font-size:.9rem;font-weight:600;transition:background .35s,color .35s}
+.stack .you{background:var(--surface-2);color:var(--ink)}
+.stack .prov{background:var(--maroon);color:#fff}
+.stack small{font-weight:400;opacity:.85}
+.key{display:flex;gap:1rem;font-size:.85rem;color:var(--muted);margin-top:.6rem}
+.key i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.cinfo h3{font-size:1.6rem}
+.cinfo .full{color:var(--muted);font-weight:600;margin:.1rem 0 .6rem}
+/* reflection */
+.reflect{background:var(--maroon-soft);border-radius:12px;padding:1.4rem 1.5rem}
+.reflect h3{font-size:1.4rem;margin-bottom:.4rem}
+.reflect textarea{width:100%;min-height:150px;margin-top:.8rem;font:inherit;padding:.8rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.reflect .row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.6rem;font-size:.88rem;color:var(--muted)}
+/* enterprise */
+.esys{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem}
+@media (max-width:640px){.esys{grid-template-columns:repeat(2,1fr)}}
+.esys button{font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:.9rem 1rem;cursor:pointer;transition:border-color .2s,background .2s}
+.esys button b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.5rem;color:var(--maroon)}
+.esys button small{color:var(--muted)}
+.esys button[aria-selected="true"]{background:var(--maroon-soft);border-color:var(--maroon)}
+.impact{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.impact > div{border-radius:12px;padding:1.2rem 1.3rem}
+.impact .good{background:#e8f2ec}.impact .warn{background:#fbf1e2}
+.impact h3{font-size:1.3rem;margin-bottom:.4rem}
+.impact ul{margin:0;padding-left:1.1rem}.impact li{margin:.35rem 0}
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem;counter-reset:s}
+.steps4 div{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:1rem 1rem .9rem;counter-increment:s}
+.steps4 div::before{content:counter(s);position:absolute;top:-.7rem;left:.9rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--maroon);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.steps4 b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--maroon);margin:.2rem 0 .2rem}
+.decide{display:grid;gap:.5rem;margin-top:.8rem}
+.decide button{font:inherit;text-align:left;display:grid;grid-template-columns:3.2rem 1fr;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:.75rem .9rem;cursor:pointer}
+.decide button b{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;color:var(--maroon)}
+.decide button[aria-pressed="true"]{border-color:var(--maroon);background:var(--maroon-soft)}
+.decide button.best{border-color:var(--ok)}
+.verdict{margin-top:.8rem;background:var(--surface);border-radius:10px;padding:1rem 1.1rem}
+.verdict:empty{display:none}
+.verdict b{color:var(--maroon)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Page sections">
+  <div class="wrap">
+    <span class="course">Session 1, Page 2</span>
+    <a class="l" href="#why">Why build IS</a>
+    <a class="l" href="#perspectives">Perspectives</a>
+    <a class="l" href="#compare">Compare</a>
+    <a class="l" href="#cloud">Cloud</a>
+    <a class="l" href="#enterprise">Enterprise systems</a>
+    <span class="prog" aria-live="polite"><span class="bar"><i id="navbar"></i></span><span id="navcount">0 of 5</span></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Session 1, Organizational Information Systems</p>
+    <h1>How organizations build and organize their systems</h1>
+    <p class="lede">Three ways to categorize an organization’s information systems, the move to the cloud, and the enterprise systems that tie it all together. Watch, explore, and make a call of your own.</p>
+    <dl class="facts">
+      <div><dt>Videos</dt><dd>3, about 28 minutes</dd></div>
+      <div><dt>Activities</dt><dd>2 H5P activities, a reflection, a decision</dd></div>
+      <div><dt>Readings</dt><dd>Piccoli &amp; Pigni (2022), Ch. 3</dd></div>
+      <div><dt>Leads into</dt><dd>Initial Paper, due Jan 17</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+<section id="why">
+  <div class="wrap">
+    <h2>Why do organizations build information systems?</h2>
+    <p class="intro">Early systems automated data processing. Today’s systems do much more.</p>
+    <div class="points3">
+      <div class="pt"><b>Beyond data processing</b><span>Modern IS serves multiple strategic roles.</span></div>
+      <div class="pt"><b>Range of benefits</b><span>Efficiency, innovation, and competitive advantage.</span></div>
+      <div class="pt"><b>Organizational success</b><span>IS as a cornerstone for growth and sustainability.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="perspectives">
+  <div class="wrap">
+    <h2>Categorizing organizational IS: three perspectives</h2>
+    <p class="intro">The same systems can be grouped three different ways. Watch the video for each perspective, then explore it.</p>
+    <div class="tabs" role="tablist" aria-label="Perspectives">
+      <button class="tab" role="tab" id="pt1" aria-controls="pp1" aria-selected="true">🏗️ Hierarchical</button>
+      <button class="tab" role="tab" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1">⚙️ Functional</button>
+      <button class="tab" role="tab" id="pt3" aria-controls="pp3" aria-selected="false" tabindex="-1">🔄 Process</button>
+    </div>
+
+    <div role="tabpanel" id="pp1" aria-labelledby="pt1" class="persp">
+      <div class="video"><div class="vhead"><span class="vt-title">Hierarchical Perspective</span><span class="vt-dur">09:58</span></div><div class="vframe"><iframe title="Hierarchical Perspective (09:58)" src="https://cdnapisec.kaltura.com/p/2296201/sp/229620100/embedIframeJs/uiconf_id/39752831/partner_id/2296201?iframeembed=true&amp;playerId=kaltura_player_vb2042bq&amp;entry_id=1_vb2042bq&amp;flashvars[streamerType]=auto&amp;flashvars[localizationCode]=en&amp;flashvars[sideBarContainer.plugin]=true&amp;flashvars[sideBarContainer.position]=left&amp;flashvars[sideBarContainer.clickToClose]=true&amp;flashvars[chapters.plugin]=true&amp;flashvars[chapters.layout]=vertical&amp;flashvars[chapters.thumbnailRotator]=false&amp;flashvars[streamSelector.plugin]=true&amp;flashvars[EmbedPlayer.SpinnerTarget]=videoHolder&amp;flashvars[dualScreen.plugin]=true&amp;flashvars[hotspots.plugin]=1&amp;flashvars[Kaltura.addCrossoriginToIframe]=true&amp;wid=1_aneyi1tf" loading="lazy" allowfullscreen webkitallowfullscreen mozallowfullscreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0"></iframe></div><div class="vfoot"><a class="vlink" href="https://redlands.instructure.com/courses/19229/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2F2296201-2.kaf.kaltura.com%2Fbrowseandembed%2Findex%2Fmedia%2Fentryid%2F1_vb2042bq%2FshowDescription%2Ffalse%2FshowTitle%2Ffalse%2FshowTags%2Ffalse%2FshowDuration%2Ffalse%2FshowOwner%2Ffalse%2FshowUploadDate%2Ffalse%2FplayerSize%2F608x402%2FplayerSkin%2F48842853%2F" target="_blank" rel="noopener">Video not loading? Watch it in Canvas ↗</a><button class="btn watch" type="button" data-k="v1" aria-pressed="false">Mark as watched</button></div></div>
+      <div class="ptext">
+        <h3>Hierarchical perspective</h3>
+        <p><strong>Concept:</strong> IS organized by organizational levels. Select a level.</p>
+        <div class="pyr" id="pyr"></div>
+        <dl class="lvl" id="lvl" aria-live="polite"></dl>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="pp2" aria-labelledby="pt2" class="persp" hidden>
+      <div class="video"><div class="vhead"><span class="vt-title">Functional Perspective</span><span class="vt-dur">08:01</span></div><div class="vframe"><iframe title="Functional Perspective (08:01)" src="https://cdnapisec.kaltura.com/p/2296201/sp/229620100/embedIframeJs/uiconf_id/39752831/partner_id/2296201?iframeembed=true&amp;playerId=kaltura_player_2b9ehhmu&amp;entry_id=1_2b9ehhmu&amp;flashvars[streamerType]=auto&amp;flashvars[localizationCode]=en&amp;flashvars[sideBarContainer.plugin]=true&amp;flashvars[sideBarContainer.position]=left&amp;flashvars[sideBarContainer.clickToClose]=true&amp;flashvars[chapters.plugin]=true&amp;flashvars[chapters.layout]=vertical&amp;flashvars[chapters.thumbnailRotator]=false&amp;flashvars[streamSelector.plugin]=true&amp;flashvars[EmbedPlayer.SpinnerTarget]=videoHolder&amp;flashvars[dualScreen.plugin]=true&amp;flashvars[hotspots.plugin]=1&amp;flashvars[Kaltura.addCrossoriginToIframe]=true&amp;wid=1_vl4r1ega" loading="lazy" allowfullscreen webkitallowfullscreen mozallowfullscreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0"></iframe></div><div class="vfoot"><a class="vlink" href="https://redlands.instructure.com/courses/19229/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2F2296201-2.kaf.kaltura.com%2Fbrowseandembed%2Findex%2Fmedia%2Fentryid%2F1_2b9ehhmu%2FshowDescription%2Ffalse%2FshowTitle%2Ffalse%2FshowTags%2Ffalse%2FshowDuration%2Ffalse%2FshowOwner%2Ffalse%2FshowUploadDate%2Ffalse%2FplayerSize%2F608x402%2FplayerSkin%2F48842853%2F" target="_blank" rel="noopener">Video not loading? Watch it in Canvas ↗</a><button class="btn watch" type="button" data-k="v2" aria-pressed="false">Mark as watched</button></div></div>
+      <div class="ptext">
+        <h3>Functional perspective</h3>
+        <p><strong>Concept:</strong> IS organized by business function.</p>
+        <p><strong>Functional areas:</strong></p>
+        <div class="chips"><span class="chip">Finance &amp; Accounting</span><span class="chip">Marketing &amp; Sales</span><span class="chip">Operations &amp; Manufacturing</span><span class="chip">Human Resources</span></div>
+        <div class="pc">
+          <div class="plus"><b>Advantages</b>Specialized expertise, focused solutions</div>
+          <div class="minus"><b>Disadvantages</b>Potential silos, integration challenges</div>
+        </div>
+      </div>
+    </div>
+
+    <div role="tabpanel" id="pp3" aria-labelledby="pt3" class="persp" hidden>
+      <div class="video"><div class="vhead"><span class="vt-title">Process Perspective</span><span class="vt-dur">09:52</span></div><div class="vframe"><iframe title="Process Perspective (09:52)" src="https://cdnapisec.kaltura.com/p/2296201/sp/229620100/embedIframeJs/uiconf_id/39752831/partner_id/2296201?iframeembed=true&amp;playerId=kaltura_player_v3h7j40k&amp;entry_id=1_v3h7j40k&amp;flashvars[streamerType]=auto&amp;flashvars[localizationCode]=en&amp;flashvars[sideBarContainer.plugin]=true&amp;flashvars[sideBarContainer.position]=left&amp;flashvars[sideBarContainer.clickToClose]=true&amp;flashvars[chapters.plugin]=true&amp;flashvars[chapters.layout]=vertical&amp;flashvars[chapters.thumbnailRotator]=false&amp;flashvars[streamSelector.plugin]=true&amp;flashvars[EmbedPlayer.SpinnerTarget]=videoHolder&amp;flashvars[dualScreen.plugin]=true&amp;flashvars[hotspots.plugin]=1&amp;flashvars[Kaltura.addCrossoriginToIframe]=true&amp;wid=1_jrou6h9t" loading="lazy" allowfullscreen webkitallowfullscreen mozallowfullscreen allow="autoplay *; fullscreen *; encrypted-media *" sandbox="allow-downloads allow-forms allow-same-origin allow-scripts allow-top-navigation allow-pointer-lock allow-popups allow-modals allow-orientation-lock allow-popups-to-escape-sandbox allow-presentation allow-top-navigation-by-user-activation" frameborder="0"></iframe></div><div class="vfoot"><a class="vlink" href="https://redlands.instructure.com/courses/19229/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2F2296201-2.kaf.kaltura.com%2Fbrowseandembed%2Findex%2Fmedia%2Fentryid%2F1_v3h7j40k%2FshowDescription%2Ffalse%2FshowTitle%2Ffalse%2FshowTags%2Ffalse%2FshowDuration%2Ffalse%2FshowOwner%2Ffalse%2FshowUploadDate%2Ffalse%2FplayerSize%2F608x402%2FplayerSkin%2F48842853%2F" target="_blank" rel="noopener">Video not loading? Watch it in Canvas ↗</a><button class="btn watch" type="button" data-k="v3" aria-pressed="false">Mark as watched</button></div></div>
+      <div class="ptext">
+        <h3>Process perspective</h3>
+        <p><strong>Concept:</strong> IS organized around business processes.</p>
+        <p><strong>Focus:</strong> end-to-end workflows that create value.</p>
+        <div class="lvl" style="margin-top:.8rem"><dl><dt>Connection to BPR</dt><dd>Business Process Reengineering uses IS to redesign and optimize processes.</dd></dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>📈 Comparing perspectives: order processing</h2>
+    <p class="intro">Follow one customer order through each lens. Same order, three very different pictures.</p>
+    <div class="tabs" role="tablist" aria-label="Order processing views" id="ftabs">
+      <button class="tab" role="tab" aria-selected="true" data-f="h">Hierarchical</button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-f="f">Functional</button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-f="p">Process</button>
+    </div>
+    <div class="panel">
+      <div class="flow" id="flow" aria-live="polite"></div>
+      <p class="note" id="flownote"></p>
+    </div>
+
+    <div class="h5p"><div class="vhead"><span class="vt-title">Activity: Match Each Scenario with Classification</span><a href="https://redlands.h5p.com/content/1292677462352998758/embed" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe src="https://redlands.h5p.com/content/1292677462352998758/embed" title="Match Each Scenario with Classification" loading="lazy" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *; fullscreen *"></iframe></div>
+    <div class="h5p"><div class="vhead"><span class="vt-title">Activity: System Design Challenge</span><a href="https://redlands.h5p.com/content/1292677536627816858/embed" target="_blank" rel="noopener">Open full screen ↗</a></div><iframe src="https://redlands.h5p.com/content/1292677536627816858/embed" title="System Design Challenge" loading="lazy" allowfullscreen="allowfullscreen" allow="autoplay *; geolocation *; microphone *; camera *; midi *; encrypted-media *; fullscreen *"></iframe></div>
+  </div>
+</section>
+
+<section id="cloud">
+  <div class="wrap">
+    <h2>☁️ Computing architecture and cloud evolution</h2>
+    <p class="intro"><strong>The rise of cloud computing:</strong> organizations are increasingly moving from traditional on-premise systems to cloud-based solutions for flexibility, scalability, and cost efficiency. Select a model to see who manages what.</p>
+    <div class="tabs" role="tablist" aria-label="Cloud models" id="ctabs">
+      <button class="tab" role="tab" aria-selected="true" data-c="0">On-premise</button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-c="1">IaaS</button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-c="2">PaaS</button>
+      <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-c="3">SaaS</button>
+    </div>
+    <div class="cloud">
+      <div>
+        <div class="stack" id="stack"></div>
+        <div class="key"><span><i style="background:var(--surface-2)"></i>Your organization manages</span><span><i style="background:var(--maroon)"></i>Provider manages</span></div>
+      </div>
+      <div class="cinfo" id="cinfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="think">
+  <div class="wrap">
+    <div class="reflect">
+      <h3>💭 Critical thinking</h3>
+      <p style="margin:0">Which organizational IS perspective (Hierarchical, Functional, or Process) would be most effective for a startup company versus a large established corporation? Justify your reasoning.</p>
+      <label for="refl" class="muted" style="display:block;margin-top:.8rem;font-size:.9rem">Draft your answer here. It stays in this browser only; it isn’t submitted.</label>
+      <textarea id="refl" placeholder="For a startup, I’d choose… because… For a large corporation…"></textarea>
+      <div class="row"><span id="wc">0 words</span><button class="btn" id="copy" type="button">Copy my answer</button><span id="copied" class="fb"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="enterprise">
+  <div class="wrap">
+    <h2>🏭 Enterprise systems and their impact</h2>
+    <p class="intro">Enterprise systems are large-scale software packages that integrate and coordinate business processes across the entire organization. Select one.</p>
+    <div class="esys" role="tablist" aria-label="Enterprise systems" id="esys"></div>
+    <div class="panel" id="epanel" aria-live="polite"></div>
+
+    <h3 style="font-size:1.5rem;margin:2.5rem 0 1rem">Impact of enterprise systems</h3>
+    <div class="impact">
+      <div class="good">
+        <h3>✅ Positive impacts</h3>
+        <ul>
+          <li><strong>Integration:</strong> breaks down information silos</li>
+          <li><strong>Standardization:</strong> common processes across the organization</li>
+          <li><strong>Efficiency:</strong> reduced duplication and faster processing</li>
+          <li><strong>Visibility:</strong> real-time access to organizational data</li>
+          <li><strong>Compliance:</strong> better adherence to regulations and standards</li>
+        </ul>
+      </div>
+      <div class="warn">
+        <h3>⚠️ Challenges and considerations</h3>
+        <ul>
+          <li><strong>Implementation complexity:</strong> long, expensive, and risky projects</li>
+          <li><strong>Change management:</strong> significant impact on business processes and culture</li>
+          <li><strong>Customization vs. standardization:</strong> balancing unique needs with system capabilities</li>
+          <li><strong>Training requirements:</strong> extensive user education needed</li>
+          <li><strong>Vendor lock-in:</strong> dependence on specific technology providers</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.5rem;margin:2.5rem 0 1.4rem">🏭 Case: an ERP implementation</h3>
+    <div class="steps4">
+      <div><b>Scenario</b>A mid-sized manufacturing company implementing an ERP system</div>
+      <div><b>Goals</b>Integrate finance, manufacturing, and inventory management</div>
+      <div><b>Challenges</b>Different departments have unique workflows and resistance to change</div>
+      <div><b>Success factors</b>Executive sponsorship, change management, phased implementation, comprehensive training</div>
+    </div>
+
+    <div class="activity" style="margin-top:2.5rem">
+      <div class="ahead"><h3>🎯 Strategic decision</h3></div>
+      <p style="margin:.4rem 0 0">Which enterprise system should a growing e-commerce company prioritize first? Make your call, then compare your reasoning.</p>
+      <div class="decide" id="decide"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">University of Redlands School of Business and Society. Session 1, Page 2, Professor Murray. Questions: <a href="mailto:cheyne_murray@redlands.edu">cheyne_murray@redlands.edu</a></div>
+</footer>
+
+<script>
+(function(){
+  const KEY='is-s1-page2-progress';
+  let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){st={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  const TASKS=['v1','v2','v3','reflect','decide'];
+  function progress(){
+    const n=TASKS.filter(k=>st[k]).length;
+    document.getElementById('navcount').textContent=n+' of '+TASKS.length;
+    document.getElementById('navbar').style.width=(n/TASKS.length*100)+'%';
+    save();
+  }
+  function tabset(tabs,onSel){
+    tabs.forEach((t,i)=>{
+      t.addEventListener('click',()=>sel(i));
+      t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;sel(j);tabs[j].focus();}});
+    });
+    function sel(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;});onSel(i);}
+    sel(0);
+  }
+
+  // videos watched
+  document.querySelectorAll('.watch').forEach(b=>{
+    function paint(){const on=!!st[b.dataset.k];b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Watched':'Mark as watched';b.classList.toggle('on',on);}
+    b.addEventListener('click',()=>{st[b.dataset.k]=!st[b.dataset.k];paint();progress();});paint();
+  });
+
+  // perspective tabs
+  const ptabs=[...document.querySelectorAll('#perspectives .tab')];
+  tabset(ptabs,i=>ptabs.forEach((t,j)=>{document.getElementById(t.getAttribute('aria-controls')).hidden=j!==i;}));
+
+  // pyramid
+  const lv=[
+    ['Strategic level','Executive IS','62%','#8c1d2c','Senior executives','Long-term direction: new markets, acquisitions, major investments','Summarized internal data plus external trends','How are we doing against competitors over five years?'],
+    ['Tactical level','Management IS','80%','#a8394a','Middle managers','Allocating resources and monitoring performance','Periodic reports built from operational data','Which region missed its quarterly target, and why?'],
+    ['Operational level','Transaction processing','100%','#b98a3e','Frontline staff and supervisors','Day-to-day, structured decisions','Detailed records of every transaction','Did this order ship today?']
+  ];
+  const pyr=document.getElementById('pyr'),lvl=document.getElementById('lvl');
+  lv.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.style.width=l[2];b.style.background=l[3];b.innerHTML=l[0]+'<small>'+l[1]+'</small>';b.addEventListener('click',()=>showL(i));pyr.appendChild(b);});
+  function showL(i){[...pyr.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const l=lv[i];
+    lvl.innerHTML='<dt>Who uses it</dt><dd>'+l[4]+'</dd><dt>Decisions</dt><dd>'+l[5]+'</dd><dt>Information</dt><dd>'+l[6]+'</dd><dt>Typical question</dt><dd>“'+l[7]+'”</dd>';}
+  showL(0);
+
+  // order flow
+  const flows={
+    h:{steps:[['Operational','System captures orders'],['Management','System tracks performance'],['Executive','System analyzes trends']],note:'Highlights who uses the information: the same order data rolls up from the front line to the executive suite.'},
+    f:{steps:[['Sales','Captures orders'],['Finance','Processes payments'],['Operations','Fulfills orders'],['Marketing','Analyzes customer data']],note:'Highlights the departments: each function runs its own piece, which brings expertise but also risks silos and hand-off delays.'},
+    p:{band:'Integrated order-to-delivery process',note:'Highlights the outcome: one process spans multiple functions seamlessly, which is the view Business Process Reengineering takes.'}
+  };
+  const flow=document.getElementById('flow'),fnote=document.getElementById('flownote');
+  const ftabs=[...document.querySelectorAll('#ftabs .tab')];
+  tabset(ftabs,i=>{
+    const f=flows[ftabs[i].dataset.f];let h='';
+    if(f.steps){f.steps.forEach((s,k)=>{if(k)h+='<span class="arrow" style="animation-delay:'+(k*.12-.06)+'s">→</span>';h+='<div class="step" style="animation-delay:'+(k*.12)+'s"><b>'+s[0]+'</b>'+s[1]+'</div>';});}
+    else{h='<div class="band2">'+f.band+' →</div><div class="lanes">'+['Sales','Finance','Operations','Marketing'].map((x,k)=>'<span style="animation-delay:'+(.1+k*.08)+'s">'+x+'</span>').join('')+'</div>';}
+    flow.innerHTML=h;fnote.textContent=f.note;
+  });
+
+  // cloud stack
+  const layers=['Applications','Data','Runtime','Middleware','Operating system','Virtualization','Servers','Storage','Networking'];
+  const models=[
+    ['On-premise','Traditional, in-house',0,'Your organization buys, runs, and maintains everything in its own data center.','Full control, but every layer is your cost and your responsibility.'],
+    ['IaaS','Infrastructure as a Service',4,'Virtual computing resources over the internet.','Examples: Amazon EC2, Microsoft Azure VMs'],
+    ['PaaS','Platform as a Service',7,'Development platforms and tools in the cloud.','Examples: Microsoft Azure, Google App Engine'],
+    ['SaaS','Software as a Service',9,'Complete applications delivered over the internet.','Examples: Salesforce, Office 365, Gmail']
+  ];
+  const stack=document.getElementById('stack'),cinfo=document.getElementById('cinfo');
+  layers.forEach(l=>{const d=document.createElement('div');d.innerHTML='<span>'+l+'</span><small></small>';stack.appendChild(d);});
+  const ctabs=[...document.querySelectorAll('#ctabs .tab')];
+  tabset(ctabs,i=>{
+    const m=models[i];
+    [...stack.children].forEach((d,k)=>{const prov=k>=layers.length-m[2];d.className=prov?'prov':'you';d.querySelector('small').textContent=prov?'Provider':'You';});
+    cinfo.innerHTML='<h3>'+m[0]+'</h3><p class="full">'+m[1]+'</p><p>'+m[3]+'</p><p class="muted"><em>'+m[4]+'</em></p><p class="note">Provider manages '+m[2]+' of 9 layers.</p>';
+  });
+
+  // reflection
+  const ta=document.getElementById('refl'),wc=document.getElementById('wc');
+  ta.value=st.reflText||'';
+  function words(){const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+(n===1?' word':' words');st.reflText=ta.value;st.reflect=n>=40;progress();}
+  ta.addEventListener('input',words);words();
+  document.getElementById('copy').addEventListener('click',()=>{
+    const done=()=>{const c=document.getElementById('copied');c.textContent='Copied';setTimeout(()=>c.textContent='',1500);};
+    if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(done,()=>{ta.select();document.execCommand('copy');done();});
+    else{ta.select();document.execCommand('copy');done();}
+  });
+
+  // enterprise systems
+  const es=[
+    ['ERP','Enterprise Resource Planning','Integrates core business processes like finance, HR, manufacturing, and supply chain into a unified system.','Examples: SAP, Oracle, Microsoft Dynamics','Does your enterprise run finance, HR, and operations on one system, or several that don’t talk to each other?'],
+    ['SCM','Supply Chain Management','Manages flow of goods, information, and finances from suppliers to customers.','Focus: procurement, logistics, inventory optimization','Where do supplies or inventory come from in your enterprise, and how is that tracked?'],
+    ['CRM','Customer Relationship Management','Manages interactions with current and potential customers throughout the customer lifecycle.','Examples: Salesforce, HubSpot, Microsoft Dynamics CRM','Where does your enterprise keep track of customers, members, students, or donors?'],
+    ['KMS','Knowledge Management Systems','Captures, stores, and shares organizational knowledge and expertise.','Focus: best practices, lessons learned, expert knowledge','What would your enterprise lose if its most experienced person left tomorrow?']
+  ];
+  const esys=document.getElementById('esys'),ep=document.getElementById('epanel');
+  es.forEach(e=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.innerHTML='<b>'+e[0]+'</b><small>'+e[1]+'</small>';esys.appendChild(b);});
+  tabset([...esys.children],i=>{const e=es[i];ep.innerHTML='<h3>'+e[0]+': '+e[1]+'</h3><p class="ctx">'+e[2]+'</p><p class="muted"><em>'+e[3]+'</em></p><p class="task"><strong>For your Initial Paper:</strong> '+e[4]+'</p>';});
+
+  // decision
+  const opts=[
+    ['KMS','To capture growing knowledge','Valuable, but rarely the first priority. A growing e-commerce company’s most urgent pressure is usually customers and orders, not codifying what it knows.'],
+    ['CRM','To manage increasing customer relationships','A strong first choice. Revenue depends on attracting and keeping customers, and customer data grows fastest as the business scales. A CRM is also quick to adopt as SaaS.',true],
+    ['ERP','For complete integration','Integration pays off, but a full ERP is the long, expensive, risky project described above. Many growing companies start with focused systems and adopt ERP once processes stabilize.'],
+    ['SCM','To optimize supply chain','The right first call if fulfillment is the bottleneck, such as inventory spread across warehouses or frequent stockouts. Otherwise it can wait.']
+  ];
+  const dec=document.getElementById('decide'),ver=document.getElementById('verdict');
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b>'+o[0]+'</b><span>'+o[1]+'</span>';b.addEventListener('click',()=>{st.decChoice=i;st.decide=true;paintD();progress();});dec.appendChild(b);});
+  function paintD(){
+    const c=st.decChoice;[...dec.children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===c);b.classList.toggle('best',c!==undefined&&opts[i][3]===true);});
+    if(c===undefined){ver.innerHTML='';return;}
+    const o=opts[c];ver.innerHTML='<b>'+o[0]+'.</b> '+o[2]+(o[3]?'':' <span class="muted">The option outlined in green is the most common answer, but a well-justified case for any choice is valid.</span>');
+  }
+  paintD();
+  progress();
+})();
+</script>
+</body>
+</html>
